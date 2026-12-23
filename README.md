@@ -4,7 +4,7 @@
   <strong>Privacy-conscious AI · Automated Model Optimization · Distributed Learning</strong>
 </p>
 
-<p align="center">
+<p align="left">
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/Federated%20Learning-Flower-orange" />
   <img src="https://img.shields.io/badge/AutoML-Model%20Selection-blueviolet" />
@@ -49,6 +49,9 @@ flowchart TD
     G --> H["Updated Global Model"]
     H --> I["Model Evaluation"]
 ```
+
+<img width="529" height="115" alt="image" src="https://github.com/user-attachments/assets/52fd5dd5-d488-4a2e-ba54-150b62a2ec59" />
+
 
 
 **Workflow:**
@@ -102,6 +105,9 @@ Optimization was evaluated using local validation performance.
 
 ### C. Federated Learning
 
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/dc9743fa-dfa7-439a-aea2-f71511648cc4" />
+
+
 The federated architecture was implemented using **Flower (FLwr)**.
 
 Three clients were configured:
@@ -118,9 +124,8 @@ The server aggregates local model updates using Federated Averaging.
 
 The global model update follows:
 
-\[
-w_{t+1}=\sum_{k=1}^{K}\frac{n_k}{n}w_k^t
-\]
+<img width="133" height="55" alt="image" src="https://github.com/user-attachments/assets/18493880-5b31-4c64-86dd-6ed01c6d4eb4" />
+
 
 Where:
 
@@ -161,6 +166,36 @@ The updated global model is then made available to participating clients.
 
 AutoML achieved improved balanced accuracy on Parkinson's, matched the traditional baseline on ALS, and remained below the traditional baseline on Alzheimer's.
 
+## Optuna Experimental Results
+
+Optuna-based hyperparameter optimization was investigated using the **XGBoost model on the ALS dataset**. The experiments used optimization history, parallel coordinate, contour, and hyperparameter importance visualizations to examine the tuning process.
+
+### Key observations
+
+- **Optimization history:** Model accuracy initially improved to approximately 90–92%, before stabilizing around 94–95% across subsequent trials.
+- **Parallel coordinate analysis:** Accuracy of approximately 94.8–95% was reported across selected hyperparameter configurations.
+- **Contour analysis:** The combination of a maximum depth of 6–8 and 200–300 estimators was associated with accuracy of approximately 94.5–95%.
+- **Hyperparameter importance:** `max_features` and `max_depth` were the most influential parameters, with reported importance values of 74% and 19%, respectively.
+
+<img width="320" height="207" alt="image" src="https://github.com/user-attachments/assets/54a5467f-5ed0-4633-8f03-af5913aff462" />
+<img width="320" height="154" alt="image" src="https://github.com/user-attachments/assets/9658def6-5d68-4f01-8906-26b21e868f2b" />
+<img width="336" height="133" alt="image" src="https://github.com/user-attachments/assets/51218a8e-f48b-4df3-a5fb-47ba36060b61" />
+<img width="324" height="195" alt="image" src="https://github.com/user-attachments/assets/2c1eb6c8-168b-4e74-8689-8473ecbbdda5" />
+
+### Hyperparameter importance
+
+| Hyperparameter | Reported importance |
+|---|---:|
+| `max_features` | 74% |
+| `max_depth` | 19% |
+| `min_samples_split` | 0.4% |
+| `min_samples_leaf` | 0.3% |
+| `n_estimators` | Less than 0.1% |
+
+**Observation:** The reported experiments indicate that feature selection and tree depth had the strongest influence on the XGBoost optimization results for the ALS dataset.
+
+*Note: These Optuna findings are specific to the reported ALS–XGBoost experiment and should not be interpreted as results for all three datasets.*
+
 ### Federated Learning: Client-wise Accuracy
 
 | Federated Client | Local Accuracy |
@@ -200,7 +235,7 @@ The current implementation provides a foundation for exploring automated and fed
 **Research Title:** A Federated Learning Approach with Optimized AutoML for Neurodivergent Disease Classification
 
 **First Author:** Amritakhi Mohapatra
-
+https://ieeexplore.ieee.org/document/11735746
 This repository documents the research methodology, implementation and experimental exploration associated with the work.
 
 ## 10. Disclaimer
